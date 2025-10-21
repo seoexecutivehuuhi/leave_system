@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Apply for Leave{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <!-- Card Wrapper -->
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-bold">
+          <i class="fa fa-calendar-plus me-2"></i> Apply for Leave
+        </div>
+        <div class="card-body">
+          <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <!-- Leave Type -->
+            <div class="mb-3">
+              {{ form.leave_type.label(class="form-label fw-bold") }}
+              {{ form.leave_type(class="form-select") }}
+            </div>
+
+            <!-- Start Date -->
+            <div class="mb-3">
+              {{ form.start_date.label(class="form-label fw-bold") }}
+              {{ form.start_date(class="form-control") }}
+            </div>
+
+            <!-- End Date -->
+            <div class="mb-3">
+              {{ form.end_date.label(class="form-label fw-bold") }}
+              {{ form.end_date(class="form-control") }}
+            </div>
+
+            <!-- Number of Days -->
+            <div class="mb-3">
+              {{ form.days.label(class="form-label fw-bold") }}
+              {{ form.days(class="form-control", placeholder="Auto-calculated or enter manually") }}
+            </div>
+
+            <!-- Reason -->
+            <div class="mb-3">
+              {{ form.reason.label(class="form-label fw-bold") }}
+              {{ form.reason(class="form-control", rows="4", placeholder="Explain the reason for your leave") }}
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-success w-100">
+              <i class="fa fa-paper-plane me-2"></i>Submit Leave Request
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tips Section -->
+      <div class="card shadow-sm mt-4 bg-light">
+        <div class="card-body text-center">
+          <h6 class="fw-bold"><i class="fa fa-info-circle me-1"></i>Leave Tips</h6>
+          <p class="text-muted small">Plan your leave ahead of time. Make sure start and end dates are correct before submitting. Keep the reason clear and concise.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

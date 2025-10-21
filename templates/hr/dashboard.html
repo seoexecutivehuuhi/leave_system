@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}HR Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary fw-bold">HR Dashboard</h2>
+    <a href="{{ url_for('hr_allocate') }}" class="btn btn-success">
+      <i class="fa fa-plus-circle me-2"></i>Allocate / Update Leaves
+    </a>
+  </div>
+
+  <!-- Employee Leave Allocations Table -->
+  <div class="card mb-5 shadow-sm">
+    <div class="card-header bg-light fw-bold">
+      Employee Leave Allocations
+    </div>
+    <div class="card-body table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Casual (used/total)</th>
+            <th>Sick (used/total)</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for alloc in allocations %}
+          <tr>
+            <td>{{ alloc.user.id }}</td>
+            <td>{{ alloc.user.name }}</td>
+            <td>{{ alloc.user.email }}</td>
+            <td>{{ alloc.casual_used }} / {{ alloc.casual_total }}</td>
+            <td>{{ alloc.sick_used }} / {{ alloc.sick_total }}</td>
+            <td>
+              {% if alloc.user.role != 'HR' %}
+              <form action="{{ url_for('hr_delete_user', user_id=alloc.user.id) }}" method="post" style="display:inline;">
+  <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete {{ alloc.user.name }}?')">
+    <i class="fa fa-trash"></i> Delete
+  </button>
+</form>
+              {% else %}
+              <span class="text-muted">HR User</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="6" class="text-center text-muted">No employee allocations found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pending Leave Applications -->
+  <div class="card shadow-sm mb-5">
+    <div class="card-header bg-light fw-bold">
+      Pending Leave Applications
+    </div>
+    <div class="card-body">
+      <ul class="list-group">
+        {% for app in pending_apps %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ app.user.name }}</strong> — {{ app.leave_type|capitalize }} — {{ app.days }} days
+          </div>
+          <a href="{{ url_for('hr_review', app_id=app.id) }}" class="btn btn-primary btn-sm">
+            <i class="fa fa-eye me-1"></i> Review
+          </a>
+        </li>
+        {% else %}
+        <li class="list-group-item text-muted text-center">No pending applications</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <!-- Optional Quick Stats / Extra Section -->
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h5 class="fw-bold"><i class="fa fa-users me-2"></i>Total Employees</h5>
+          <p class="display-6">{{ total_users }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 mb-3">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h5 class="fw-bold"><i class="fa fa-leaf me-2"></i>Total Leaves Allocated</h5>
+          <p class="display-6">{{ total_allocated_leaves }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Employee Dashboard{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-primary fw-bold">Hello, {{ current_user.name }}</h2>
+
+<!-- Leave Balance Cards -->
+<div class="row mb-4">
+  <div class="col-md-6 mb-3">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Casual Leave</h5>
+        <h2 class="text-success fw-bold">{{ allocation.remaining_casual() }}</h2>
+        <p class="text-muted">Remaining out of {{ allocation.casual_total }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6 mb-3">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Sick Leave</h5>
+        <h2 class="text-danger fw-bold">{{ allocation.remaining_sick() }}</h2>
+        <p class="text-muted">Remaining out of {{ allocation.sick_total }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a href="{{ url_for('leave_apply') }}" class="btn btn-primary mb-4"><i class="fa fa-plus-circle"></i> Apply for Leave</a>
+
+<!-- Leave Applications Table -->
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-light fw-bold">Your Leave Applications</div>
+  <div class="card-body table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Type</th>
+          <th>Days</th>
+          <th>Status</th>
+          <th>Submitted</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in applications %}
+        <tr>
+          <td>{{ a.leave_type|capitalize }}</td>
+          <td>{{ a.days }}</td>
+          <td>
+            <span class="badge {% if a.status=='approved' %}bg-success{% elif a.status=='rejected' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+              {{ a.status|capitalize }}
+            </span>
+          </td>
+          <td>{{ a.created_at.strftime('%Y-%m-%d') }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center text-muted">No applications yet</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Extra Sections -->
+<div class="row">
+  <div class="col-md-4 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body text-center">
+        <h6 class="fw-bold">Tips</h6>
+        <p class="text-muted small">Plan your leaves in advance for smoother approvals.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body text-center">
+        <h6 class="fw-bold">Notifications</h6>
+        <p class="text-muted small">You will receive alerts when HR reviews your requests.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body text-center">
+        <h6 class="fw-bold">Support</h6>
+        <p class="text-muted small">Contact HR if you face issues with leave balances.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

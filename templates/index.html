@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+<div class="text-center my-5">
+  <h1 class="display-4 text-primary fw-bold">Welcome to HR Leave Management</h1>
+  <p class="lead">Apply for leave, track balances, and manage approvals efficiently.</p>
+  <a href="{{ url_for('auth_login') }}" class="btn btn-primary btn-lg me-2"><i class="fa fa-sign-in-alt"></i> Login</a>
+  <a href="{{ url_for('register') }}" class="btn btn-success btn-lg"><i class="fa fa-user-plus"></i> Register</a>
+</div>
+
+<!-- Feature Cards -->
+<div class="row text-center my-5">
+  <div class="col-md-4 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <i class="fa fa-calendar-check fa-3x mb-3 text-primary"></i>
+        <h5 class="card-title fw-bold">Track Leaves</h5>
+        <p class="card-text">Monitor your casual and sick leaves in real-time.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <i class="fa fa-check-circle fa-3x mb-3 text-success"></i>
+        <h5 class="card-title fw-bold">Fast Approval</h5>
+        <p class="card-text">HR can approve or reject leave requests quickly.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <i class="fa fa-chart-bar fa-3x mb-3 text-warning"></i>
+        <h5 class="card-title fw-bold">Reports & Analytics</h5>
+        <p class="card-text">View history, remaining leaves, and employee summaries.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Allocate / Update Leaves{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="text-primary fw-bold mb-4"><i class="fa fa-tasks me-2"></i>Allocate / Update Leaves</h2>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <form method="post">
+            {{ alloc_form.hidden_tag() }}
+            
+            <div class="mb-3">
+              {{ alloc_form.user_id.label(class="form-label fw-bold") }}
+              {{ alloc_form.user_id(class="form-select") }}
+            </div>
+
+            <div class="mb-3">
+              {{ alloc_form.casual_total.label(class="form-label fw-bold") }}
+              {{ alloc_form.casual_total(class="form-control") }}
+            </div>
+
+            <div class="mb-3">
+              {{ alloc_form.sick_total.label(class="form-label fw-bold") }}
+              {{ alloc_form.sick_total(class="form-control") }}
+            </div>
+
+            <button type="submit" class="btn btn-success"><i class="fa fa-save me-2"></i>Save / Update</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Extra Info / Dummy Section -->
+    <div class="col-md-6">
+      <div class="card shadow-sm mb-4 bg-light">
+        <div class="card-body">
+          <h5 class="fw-bold mb-3"><i class="fa fa-info-circle me-2"></i>Allocation Tips</h5>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">Allocate leaves carefully to prevent negative balances.</li>
+            <li class="list-group-item">Review pending applications before updating allocations.</li>
+            <li class="list-group-item">Communicate leave policies to employees clearly.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card shadow-sm bg-white">
+        <div class="card-body">
+          <h5 class="fw-bold mb-3"><i class="fa fa-users me-2"></i>Quick Stats</h5>
+          <p>Total Employees: <span class="fw-bold">{{ total_users }}</span></p>
+          <p>Total Allocated Casual Leaves: <span class="fw-bold">{{ total_casual }}</span></p>
+          <p>Total Allocated Sick Leaves: <span class="fw-bold">{{ total_sick }}</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
